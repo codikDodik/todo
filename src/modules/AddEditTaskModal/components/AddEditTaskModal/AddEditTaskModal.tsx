@@ -5,30 +5,53 @@ import { Button } from '@/components/Button/Button';
 import { Input } from '@/components/Input/Input';
 import { Modal } from '@/components/Modal/Modal';
 // import {taskList} from '@/serverData/taskList'
+import {Task} from '@/serverData/taskList'
 import './style.scss';
 import { Prioroty } from '@/types';
+import { Status } from '@/types';
 import {PriorotyLabels} from '@/types'
+import { useState } from 'react';
 
 type AddEditTaskModalProps = {
+  task?: Task | null;
   onClose: () => void;
-  // onSave: (task: { id: string; title: string; priority: Prioroty }) => void;
+  onSave: (task: Task) => void;
+  onDeleteEdit: () => void;
 }
 
-export const AddEditTaskModal = ({onClose}: AddEditTaskModalProps) => {
+export const AddEditTaskModal = ({task, onClose, onSave, onDeleteEdit}: AddEditTaskModalProps) => {
   
+  const [title, setTitle] = useState(task?.title ?? '')
+  const [priority, setPriority] = useState(task?.priority ?? Prioroty.LOW)
+
+  const handleSubmit = () => {
+
+  onSave({
+    id: task?.id ?? crypto.randomUUID(),
+    title,
+    priority,
+    status: task?.status ?? Status.PROGRESS,
+    progress: task?.progress ?? 0,
+  })
+
+  onClose()
+  onDeleteEdit()
+  }
 
   return (
     <Modal>
       <form>
         <div className="add-edit-modal">
           <div className="flx-between">
-            <span className="modal-title">Добавить задачу</span>
+            <span className="modal-title">{task ? "Редактировать задачу" : "Добавить задачу"}</span>
             <Close className="cp" onClick={onClose} />
           </div>
           <Input
             label="Задача"
             placeholder="Введите текст.."
             name="title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
           />
           <div className="modal-priority">
             <span>Приортитет</span>
@@ -36,6 +59,7 @@ export const AddEditTaskModal = ({onClose}: AddEditTaskModalProps) => {
               {[Prioroty.HIGH, Prioroty.MEDIUM, Prioroty.LOW].map((priority) => (
                 <li
                   key={priority}
+                  onClick={() => setPriority(priority)}
                   className={classNames(`${priority}-selected`, priority)}
                 >
                   {PriorotyLabels[priority]}
@@ -44,7 +68,7 @@ export const AddEditTaskModal = ({onClose}: AddEditTaskModalProps) => {
             </ul>
           </div>
           <div className="flx-right mt-50">
-            <Button title='Добавить' />
+            <Button title={task ? "Редактировать" : "Добавить"} onClick={handleSubmit}/>
           </div>
         </div>
       </form>

@@ -9,10 +9,12 @@ import './style.scss';
 
 type TaskCardProps = {
   task: Task;
+  onEdit: (task: Task) => void;
+  onDelete: (id: string) => void;
 }
 
 export const TaskCard = (
-  {task}: TaskCardProps
+  {task, onEdit, onDelete}: TaskCardProps
 ) => {
   const { id, title, priority, status, progress } = task;
 
@@ -41,8 +43,8 @@ export const TaskCard = (
         />
       </div>
       <div className="actions">
-        <EditIcon className="mr-20 cp" />
-        <DeleteIcon className="cp" />
+        <EditIcon className="mr-20 cp" onClick={() => onEdit(task)}/>
+        <DeleteIcon className="cp" onClick={() => onDelete(task.id)}/>
       </div>
     </div>
   );
