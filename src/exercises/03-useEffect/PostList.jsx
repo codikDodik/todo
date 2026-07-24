@@ -4,12 +4,16 @@ import { useState, useEffect } from "react"
 export const PostList = () => {
   const [posts, setPosts] = useState([])
   const [loading, setLoading] = useState(true)
+  const [count, setCount] = useState(0)
 
   useEffect(() => {
-    const interval = setInterval(() => { getPosts() }, 5000)
+    const interval = setTimeout(() => { 
+      getPosts()
+      setCount((count) => count + 5)
+    }, 5000)
   
     return () => {
-      clearInterval(interval)
+      clearTimeout(interval)
     }
   }, []);
 
@@ -28,9 +32,7 @@ export const PostList = () => {
     }
   }
   
-  
 
-  console.log(posts)
 
   return (
     <div>
@@ -39,7 +41,7 @@ export const PostList = () => {
       {loading ? <p>Загрузка...</p>: (      
         <ul>
         {
-          posts.map((el) => (
+          posts.slice(count, count + 5).map((el) => (
             <li key={el.id}>
               <p>{el.title}</p>
               <p>{el.body}</p>
