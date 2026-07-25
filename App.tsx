@@ -5,6 +5,8 @@ import { TodoList } from './src/exercises/01-todo-app/modules/TodoList/component
 import Form  from './src/exercises/02-input-usestate/Form/Form';
 import { MainPage } from './src/exercises/03-useEffect/MainPage'
 import UseRef from './src/exercises/04-useRef/UseRef'
+import CustomHooks from './src/exercises/05-customHooks/CustomHooks'
+
 const App = () => {
   return (
     <div className="container">
@@ -15,6 +17,7 @@ const App = () => {
         <Route path='control' element={<Form/>}/>
         <Route path='useEffect' element={<MainPage/>}/>
         <Route path='useRef' element={<UseRef/>}/>
+        <Route path='customHooks' element={<CustomHooks/>}/>
       </Routes>
     </div>
   );
