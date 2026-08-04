@@ -8,6 +8,7 @@ import CustomHooks from './src/exercises/05-customHooks/CustomHooks'
 import UseContext from './src/exercises/06-useContext/UseContext'
 import MyHoc from './src/exercises/07-hoc/myHoc'
 import CompoundComponents from './src/exercises/08-compound-components/CompoundComponents'
+import Counter from './src/exercises/09-memo-func/Counter'
 
 const App = () => {
   return (
@@ -23,6 +24,7 @@ const App = () => {
         <Route path='useContext' element={<UseContext/>}/>
         <Route path='hoc' element={<MyHoc/>}/>
         <Route path='compoundComponents' element={<CompoundComponents/>}/>
+        <Route path='memoFuncs' element={<Counter/>}/>
       </Routes>
     </div>
   );
