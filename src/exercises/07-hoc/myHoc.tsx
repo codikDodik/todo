@@ -1,4 +1,4 @@
-import { cloneElement, useState, ReactElement, Children } from 'react';
+import { useState, ReactElement, ComponentType } from 'react';
 
 const Button = ({style}: {style?: object}): ReactElement => (
   <button 
