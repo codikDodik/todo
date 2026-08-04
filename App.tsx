@@ -1,4 +1,3 @@
-import './App.scss';
 import {Route, Routes, Navigate} from 'react-router-dom'
 
 import { TodoList } from './src/exercises/01-todo-app/modules/TodoList/components/TodoList/TodoList';
@@ -8,6 +7,7 @@ import UseRef from './src/exercises/04-useRef/UseRef'
 import CustomHooks from './src/exercises/05-customHooks/CustomHooks'
 import UseContext from './src/exercises/06-useContext/UseContext'
 import MyHoc from './src/exercises/07-hoc/myHoc'
+import CompoundComponents from './src/exercises/08-compound-components/CompoundComponents'
 
 const App = () => {
   return (
@@ -22,6 +22,7 @@ const App = () => {
         <Route path='customHooks' element={<CustomHooks/>}/>
         <Route path='useContext' element={<UseContext/>}/>
         <Route path='hoc' element={<MyHoc/>}/>
+        <Route path='compoundComponents' element={<CompoundComponents/>}/>
       </Routes>
     </div>
   );
