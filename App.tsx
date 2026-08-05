@@ -9,6 +9,7 @@ import UseContext from './src/exercises/06-useContext/UseContext'
 import MyHoc from './src/exercises/07-hoc/myHoc'
 import CompoundComponents from './src/exercises/08-compound-components/CompoundComponents'
 import Counter from './src/exercises/09-memo-func/Counter'
+import Portal from './src/exercises/10-portal/Portal'
 
 const App = () => {
   return (
@@ -25,6 +26,7 @@ const App = () => {
         <Route path='hoc' element={<MyHoc/>}/>
         <Route path='compoundComponents' element={<CompoundComponents/>}/>
         <Route path='memoFuncs' element={<Counter/>}/>
+        <Route path='portal' element={<Portal/>}/>
       </Routes>
     </div>
   );
