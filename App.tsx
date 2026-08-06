@@ -10,6 +10,7 @@ import MyHoc from './src/exercises/07-hoc/myHoc'
 import CompoundComponents from './src/exercises/08-compound-components/CompoundComponents'
 import Counter from './src/exercises/09-memo-func/Counter'
 import Portal from './src/exercises/10-portal/Portal'
+import DefferedTransitionComponent from './src/exercises/11-transition-deffered-value/DefferedTransitionComponent'
 
 const App = () => {
   return (
@@ -27,6 +28,7 @@ const App = () => {
         <Route path='compoundComponents' element={<CompoundComponents/>}/>
         <Route path='memoFuncs' element={<Counter/>}/>
         <Route path='portal' element={<Portal/>}/>
+        <Route path='defferedValue' element={<DefferedTransitionComponent/>}/>
       </Routes>
     </div>
   );
